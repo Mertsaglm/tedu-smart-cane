@@ -13,16 +13,16 @@
 <header class="header"><div class="nav-wrap">
  <a class="brand" href="#home" aria-label="Smart Cane project home"><span class="brand-mark" aria-hidden="true">18</span><span>Smart Cane<span class="brand-small">TED UNIVERSITY · CMPE 491</span></span></a>
  <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu <span aria-hidden="true">☰</span></button>
- <nav id="nav" aria-label="Main navigation"><a href="#project">Project</a><a href="#approach">Approach</a><a href="#documents">Documents</a><a href="#team">Team</a><a href="#progress">Progress</a></nav>
+ <nav id="nav" aria-label="Main navigation"><a href="#project">Project</a><a href="#approach">Approach</a><a href="prototype.html">Prototype lab</a><a href="#documents">Documents</a><a href="#team">Team</a><a href="#progress">Progress</a></nav>
 </div></header>
 <main id="main">
 <section class="hero wrap" id="home" aria-labelledby="hero-title">
  <div class="hero-copy"><p class="eyebrow"><span class="dot"></span> SENIOR DESIGN PROJECT · FALL 2026</p>
  <h1 id="hero-title">Awareness beyond<br>the cane’s reach.</h1>
  <p class="lead">A detachable white-cane attachment for noticing obstacles at ground level and at different heights.</p>
- <p class="hero-detail">We are building toward a simple first prototype with distance sensing and clear alerts, then adding features as testing progresses.</p>
- <div class="actions"><a class="button primary" href="reports/CMPE491_Group18_ProjectProposal.pdf">Read the proposal <span aria-hidden="true">↗</span></a><a class="text-link" href="#approach">Explore the concept <span aria-hidden="true">↓</span></a></div>
- <div class="hero-meta"><span>GROUP <strong>18</strong></span><span>STAGE <strong>Proposal &amp; initial review</strong></span></div>
+ <p class="hero-detail">Our ESP32-based bench prototype now produces distance readings from two optical sensors. We are testing sensing, motion data and feedback before integrating the enclosure.</p>
+ <div class="actions"><a class="button primary" href="prototype.html">Open prototype lab <span aria-hidden="true">↗</span></a><a class="text-link" href="#documents">Project documents <span aria-hidden="true">↓</span></a></div>
+ <div class="hero-meta"><span>GROUP <strong>18</strong></span><span>STAGE <strong>Prototype bench testing</strong></span></div>
  </div>
  <figure class="hero-figure"><img src="assets/cane-concept.svg" width="600" height="600" alt="Concept drawing of a module clipped below a white cane’s grip, with proximity sensing directed toward a hanging obstacle."><figcaption><span>PROPOSED CONCEPT</span> Illustrative geometry. Final hardware will follow testing.</figcaption></figure>
 </section>
@@ -46,7 +46,7 @@
 <section class="documents-section" id="documents" aria-labelledby="documents-title"><div class="wrap">
  <div class="section-top"><div><p class="eyebrow">03 / PROJECT DOCUMENTS</p><h2 id="documents-title">The work, documented.</h2></div><p class="section-summary">Reports and dated planning records, collected in one place for the project’s supervisor and jury.</p></div>
  <a class="document featured" href="reports/CMPE491_Group18_ProjectProposal.pdf"><span class="file-type">PDF</span><span class="doc-name"><strong>Project Proposal</strong><span>Project description, team information and initial literature review · 2 pages</span></span><span class="doc-date">16 OCT 2026</span><span class="doc-arrow" aria-hidden="true">↗</span></a>
- <div class="future-docs"><span>Next scheduled reports</span><p>Project Specifications <strong>23 Oct</strong></p><p>Analysis Report <strong>20 Nov</strong></p><p>High-Level Design <strong>31 Dec</strong></p></div>
+ <div class="future-docs"><span>Report status</span><p>Project Specifications <strong>Prepared</strong></p><p>Analysis Report <strong>Prepared</strong></p><p>High-Level Design <strong>31 Dec</strong></p></div>
 </div></section>
 <section class="wrap section" id="team" aria-labelledby="team-title">
  <div class="section-top"><div><p class="eyebrow">04 / THE PEOPLE</p><h2 id="team-title">Group 18.</h2></div><p class="section-summary">Four students at TED University, working across sensing, embedded software, interaction and evaluation.</p></div>
@@ -61,9 +61,9 @@
 <section class="progress-section" id="progress" aria-labelledby="progress-title"><div class="wrap split">
  <div><p class="eyebrow">05 / DEVELOPMENT PLAN</p><h2 id="progress-title">From proposal<br>to prototype.</h2><p class="section-summary">CMPE 491 establishes requirements and design. Implementation and evaluation continue in CMPE 492.</p><p class="small">Dates follow the Fall 2026 course syllabus. Presentation dates remain to be announced.</p></div>
  <ol class="timeline">
-  <li class="current"><time datetime="2026-10-16">16 OCT 2026</time><h3>Project proposal</h3><p>Project scope and initial literature review prepared.</p><span class="status">Prepared</span></li>
-  <li><time datetime="2026-10-23">23 OCT 2026</time><h3>Specifications &amp; backlog</h3><p>Refine requirements, constraints, ethical considerations and the work plan.</p><span class="status planned">Planned</span></li>
-  <li><time datetime="2026-11-20">20 NOV 2026</time><h3>Analysis report</h3><p>Analyse system behaviour and evaluation scenarios; update the backlog.</p><span class="status planned">Planned</span></li>
+  <li><time datetime="2026-10-16">16 OCT 2026</time><h3>Project proposal</h3><p>Project scope and initial literature review prepared.</p><span class="status">Prepared</span></li>
+  <li><time datetime="2026-10-23">23 OCT 2026</time><h3>Specifications &amp; backlog</h3><p>Requirements, constraints and test targets documented.</p><span class="status">Prepared</span></li>
+  <li><time datetime="2026-11-20">20 NOV 2026</time><h3>Analysis report</h3><p>System behaviour and evaluation scenarios documented.</p><span class="status">Prepared</span></li><li class="current"><time datetime="2026-12-22">22 DEC 2026</time><h3>Prototype bench testing</h3><p>Firmware v0.3.1 running on ESP32-S3. Two ToF channels measured; motion sensor recovery and full integration pending. <a href="prototype.html">View bench evidence →</a></p><span class="status">In progress</span></li>
   <li><time datetime="2026-12-31">31 DEC 2026</time><h3>High-level design</h3><p>Document architecture and subsystem interfaces; update the backlog.</p><span class="status planned">Planned</span></li>
  </ol>
 </div></section>
@@ -79,6 +79,6 @@
  </div>
 </section>
 </main>
-<footer><div class="wrap footer-inner"><p><strong>Smart Cane Attachment</strong><br>TED University · CMPE 491 · Group 18</p><p>Updated 16 October 2026<br><a href="https://github.com/Mertsaglm/tedu-smart-cane">Project repository ↗</a></p><a href="#home">Back to top ↑</a></div></footer>
+<footer><div class="wrap footer-inner"><p><strong>Smart Cane Attachment</strong><br>TED University · CMPE 491 · Group 18</p><p>Updated 23 December 2026<br><a href="https://github.com/Mertsaglm/tedu-smart-cane">Project repository ↗</a></p><a href="#home">Back to top ↑</a></div></footer>
 <script src="app.js"></script>
 </body></html>

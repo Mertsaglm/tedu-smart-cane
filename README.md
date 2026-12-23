@@ -17,13 +17,15 @@ Supervisor: Mehmet Evren Coşkun. Jury: Ayşenur Birtürk and Eren Ulu.
 
 ## Scope
 
-The proposed project investigates a detachable white-cane attachment for obstacle awareness. Hardware, feedback and performance targets will be refined during requirements analysis and testing. The website illustrates a concept, not a tested product.
+The proposed project investigates a detachable white-cane attachment for obstacle awareness. Hardware, feedback and performance targets will be refined during requirements analysis and testing. The website includes the project concept and documented bench prototype evidence. Full system validation remains in progress.
 
 ## Website maintenance
 
 The site is plain HTML, CSS and JavaScript, served by GitHub Pages from the `docs` directory on the `main` branch. It has no build step or external dependencies.
 
 - Main page: `docs/index.html`
+- Prototype lab: `docs/prototype.html` (recorded ToF playback, alert simulator and read-only Web Serial telemetry)
+- Recorded telemetry: `docs/data/bench-recording.json` (219 normal ToF rows projected from the 22 December v0.3.1 firmware log). The field-of-view median is from a separate 60 cm experiment. Live USB requires a compatible Chromium browser and an ESP32 in normal ToF CSV mode at 115200 baud.
 - Appearance: `docs/styles.css`
 - Public reports: `docs/reports/`
 - Original concept drawing: `docs/assets/cane-concept.svg`

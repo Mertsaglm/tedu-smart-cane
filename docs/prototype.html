@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototype Lab | Smart Cane · Group 18</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to demo</a>
+<header class="header"><div class="nav-wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">18</span><span>Smart Cane<span class="brand-small">TED UNIVERSITY · CMPE 491</span></span></a>
+<nav class="lab-nav" aria-label="Main navigation"><a href="index.html">Project overview</a><a href="#workspace" aria-current="page">Prototype lab</a><a href="#evidence">Test evidence</a></nav>
+</div></header>
+<main class="wrap lab" id="workspace">
+<section class="lab-intro"><div><p class="eyebrow">GROUP 18 · PROTOTYPE 1</p><h1>Prototype lab</h1><p>Explore the sensing and alert logic of our detachable smart cane attachment.</p></div><div class="revision"><span class="dot"></span> Bench development<br><small>Firmware v0.3.1 · 22 Dec 2026</small></div></section>
+<div class="mode-bar"><div class="mode-options" aria-label="Data source"><button type="button" data-mode="recorded" aria-pressed="true">Recorded bench test</button><button type="button" data-mode="simulation" aria-pressed="false">Alert simulation</button><button type="button" data-mode="live" aria-pressed="false">USB live</button></div><span id="source-badge" class="source-badge">Recorded · 22 Dec</span></div>
+<p id="mode-description" class="mode-description">Replay genuine v0.3.1 telemetry from our USB bench test. Explore recorded distances and device states at 10 samples per second.</p>
+<div id="record-controls" class="controls"><button id="play" class="lab-button" disabled>Play recording</button><label for="frame">Sample <output id="sample-index">—</output></label><span id="device-time" class="device-time">—</span><input id="frame" type="range" min="0" max="0" value="0" disabled><a href="data/bench-recording.json" download>Download data ↓</a></div>
+<div id="sim-controls" class="controls" hidden><label>Upper target <output id="upper-out">1200 mm</output><input id="upper-distance" type="range" min="100" max="2500" step="50" value="1200"></label><label>Lower target <output id="lower-out">1800 mm</output><input id="lower-distance" type="range" min="100" max="2500" step="50" value="1800"></label><label>Alert range <select id="range"><option value="1200">1.2 m</option><option value="1600">1.6 m</option><option value="2000" selected>2.0 m</option></select></label><label><input id="armed" type="checkbox" checked> Alerts enabled</label></div>
+<div id="live-controls" class="controls" hidden><button id="connect" class="lab-button">Connect USB serial</button><button id="disconnect" class="lab-button secondary" disabled>Disconnect</button><p id="connection" role="status">Use Chrome or Edge, close Arduino Serial Monitor, and select the ESP32 USB–UART port (115200 baud). Normal ToF CSV mode is required.</p></div>
+<div class="metric-grid" aria-label="Telemetry">
+<article class="metric"><p>Upper ToF <span>VL53L5CX</span></p><strong id="upper-value">—</strong><div id="upper-state">Awaiting data</div></article>
+<article class="metric"><p>Lower ToF <span>VL53L1X</span></p><strong id="lower-value">—</strong><div id="lower-state">Awaiting data</div></article>
+<article class="metric"><p>Nearest valid target</p><strong id="nearest">—</strong><div>Minimum of valid ToF readings</div></article>
+<article class="metric"><p>Motion sensor <span>MPU</span></p><strong id="imu-value">—</strong><div id="imu-state">Awaiting data</div></article>
+</div>
+<div class="lab-grid">
+<section class="panel"><div class="panel-head"><div><h2>Upper sensor field of view</h2><p>Recorded 60 cm cabinet experiment · 4 × 4 zones</p></div><span class="label-pill">Median · 12 frames</span></div><div class="heatmap" id="heatmap" aria-label="Recorded distances by zone"></div><div class="legend"><span>Near</span><div></div><span>Far</span></div><p class="panel-note">Nine regions were near the cabinet reference. Other regions detected nearer or farther objects. Zone orientation follows the sensor reference; physical alignment still needs calibration.</p></section>
+<section class="panel alert-panel"><div class="panel-head"><div><h2>Alert decision</h2><p>Distance-based firmware bands</p></div><span class="label-pill" id="armed-pill">Disarmed</span></div><div class="alert-display" id="alert-display"><span id="band-name">Inactive</span><strong id="pulse-period">—</strong><p id="band-description">Waiting for telemetry</p></div><div class="band-list"><div data-band="1"><span>Far</span><b>850 ms</b></div><div data-band="2"><span>Medium</span><b>520 ms</b></div><div data-band="3"><span>Near</span><b>280 ms</b></div></div><p class="panel-note">Periods are firmware command intervals. Physical vibration and response latency require separate tests.</p></section>
+</div>
+<section class="panel evidence" id="evidence"><div class="panel-head"><div><h2>Bench evidence &amp; next steps</h2><p>Documented through 22 December 2026</p></div></div>
+<div class="evidence-grid"><article><span class="result confirmed">Observed</span><h3>Two ToF channels</h3><p>The 22 December recording contains 219 normal ToF samples, with 217 valid readings for each channel. In a separate approximate 60 cm test, the lower channel gave 565–570 mm across nine readings.</p></article><article><span class="result confirmed">Observed</span><h3>Motion sensing</h3><p>An earlier Mac test captured 150 successful IMU readings. Example calibrated tilt: roll −51.89°, pitch −70.94°. The latest session reported no MPU acknowledgement.</p></article><article><span class="result pending">In progress</span><h3>Integration &amp; testing</h3><p>Restore motion sensing, measure known target distances, then verify tactile/audio feedback, battery operation and mechanical fit.</p></article></div></section>
+<section class="design-panel"><img src="assets/r2-enclosure.png" alt="R2 CAD render showing the detachable two-sensor enclosure, electronics bay and exploded service assembly" width="1700" height="1050"><div><p class="eyebrow">MECHANICAL DESIGN · R2</p><h2>From bench to cane.</h2><p>Modular enclosure designed around a 16 mm cane shaft, two sensor apertures and accessible controls. The final fit and power-module mounting remain under evaluation.</p><a class="text-link" href="index.html#approach">Explore the project approach →</a></div></section>
+</main><footer><div class="wrap footer-inner"><p><strong>Smart Cane Attachment</strong><br>TED University · CMPE 491 · Group 18</p><p>Bench records dated 22 December 2026</p><a href="index.html">Project overview</a></div></footer>
+<script src="lab.js"></script>
+</body></html>
