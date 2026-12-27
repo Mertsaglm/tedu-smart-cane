@@ -20,7 +20,7 @@
  <div class="hero-copy"><p class="eyebrow"><span class="dot"></span> SENIOR DESIGN PROJECT · FALL 2026</p>
  <h1 id="hero-title">Awareness beyond<br>the cane’s reach.</h1>
  <p class="lead">A detachable white-cane attachment for noticing obstacles at ground level and at different heights.</p>
- <p class="hero-detail">Our ESP32-based bench prototype now produces distance readings from two optical sensors. We are testing sensing, motion data and feedback before integrating the enclosure.</p>
+ <p class="hero-detail">Both optical distance sensors are producing readings on our ESP32-S3 bench prototype. We are checking the motion sensor connection before testing physical feedback and cane mounting.</p>
  <div class="actions"><a class="button primary" href="prototype.html">Open prototype lab <span aria-hidden="true">↗</span></a><a class="text-link" href="#documents">Project documents <span aria-hidden="true">↓</span></a></div>
  <div class="hero-meta"><span>GROUP <strong>18</strong></span><span>STAGE <strong>Prototype bench testing</strong></span></div>
  </div>
@@ -49,7 +49,7 @@
  <a class="document" href="reports/CMPE491_Group18_ProjectSpecifications.pdf"><span class="file-type">PDF</span><span class="doc-name"><strong>Project Specifications Report</strong><span>Requirements, design constraints and verification targets · 9 pages · Public copy</span></span><span class="doc-date">23 OCT 2026</span><span class="doc-arrow" aria-hidden="true">↗</span></a>
  <a class="document" href="reports/CMPE491_Group18_ProjectAnalysis.pdf"><span class="file-type">PDF</span><span class="doc-name"><strong>Project Analysis Report</strong><span>System analysis, test scenarios and 3 December power-design addendum · 17 pages</span></span><span class="doc-date">20 NOV 2026</span><span class="doc-arrow" aria-hidden="true">↗</span></a>
  <a class="document" href="reports/CMPE491_Group18_MarketAnalysis.pdf"><span class="file-type">PDF</span><span class="doc-name"><strong>Market Analysis</strong><span>Competitor research, feature comparison and market assessment · 14 pages</span></span><span class="doc-date">22 OCT 2026</span><span class="doc-arrow" aria-hidden="true">↗</span></a>
- <div class="future-docs"><span>Upcoming deliverable</span><p>High-Level Design Report <strong>31 Dec 2026 · Pending</strong></p></div>
+ <a class="document" href="reports/CMPE491_Group18_High_Level_Design_Report.pdf"><span class="file-type">PDF</span><span class="doc-name"><strong>High-Level Design Report</strong><span>System architecture, subsystem interfaces and verification plan · 11 pages</span></span><span class="doc-date">27 DEC 2026</span><span class="doc-arrow" aria-hidden="true">↗</span></a>
 </div></section>
 <section class="wrap section" id="team" aria-labelledby="team-title">
  <div class="section-top"><div><p class="eyebrow">04 / THE PEOPLE</p><h2 id="team-title">Group 18.</h2></div><p class="section-summary">Four students at TED University, working across sensing, embedded software, interaction and evaluation.</p></div>
@@ -62,12 +62,12 @@
  <div class="faculty"><div><p class="eyebrow">SUPERVISOR</p><a href="https://www.tedu.edu.tr/mehmet-evren-coskun">Mehmet Evren Coşkun <span aria-hidden="true">↗</span></a></div><div><p class="eyebrow">JURY MEMBER</p><a href="https://www.tedu.edu.tr/aysenur-birturk">Ayşenur Birtürk <span aria-hidden="true">↗</span></a></div><div><p class="eyebrow">JURY MEMBER</p><a href="https://www.tedu.edu.tr/eren-ulu">Eren Ulu <span aria-hidden="true">↗</span></a></div></div>
 </section>
 <section class="progress-section" id="progress" aria-labelledby="progress-title"><div class="wrap split">
- <div><p class="eyebrow">05 / DEVELOPMENT PLAN</p><h2 id="progress-title">From proposal<br>to prototype.</h2><p class="section-summary">CMPE 491 establishes requirements and design. Implementation and evaluation continue in CMPE 492.</p><p class="small">Dates follow the Fall 2026 course syllabus. Presentation dates remain to be announced.</p></div>
+ <div><p class="eyebrow">05 / DEVELOPMENT PLAN</p><h2 id="progress-title">From proposal<br>to prototype.</h2><p class="section-summary">CMPE 491 establishes requirements and design. Implementation and evaluation continue in CMPE 492.</p><p class="small">Dates show when each report or milestone was prepared or reached.</p></div>
  <ol class="timeline">
   <li><time datetime="2026-10-16">16 OCT 2026</time><h3>Project proposal</h3><p>Project scope and initial literature review prepared.</p><span class="status">Prepared</span></li>
   <li><time datetime="2026-10-23">23 OCT 2026</time><h3>Specifications &amp; backlog</h3><p>Requirements, constraints and test targets documented.</p><span class="status">Prepared</span></li>
-  <li><time datetime="2026-11-20">20 NOV 2026</time><h3>Analysis report</h3><p>System behaviour and evaluation scenarios documented.</p><span class="status">Prepared</span></li><li class="current"><time datetime="2026-12-22">22 DEC 2026</time><h3>Prototype bench testing</h3><p>Firmware v0.3.1 running on ESP32-S3. Two ToF channels measured; motion sensor recovery and full integration pending. <a href="prototype.html">View bench evidence →</a></p><span class="status">In progress</span></li>
-  <li><time datetime="2026-12-31">31 DEC 2026</time><h3>High-level design</h3><p>Document architecture and subsystem interfaces; update the backlog.</p><span class="status planned">Planned</span></li>
+  <li><time datetime="2026-11-20">20 NOV 2026</time><h3>Analysis report</h3><p>System behaviour and evaluation scenarios documented.</p><span class="status">Prepared</span></li><li class="current"><time datetime="2026-12-22">22 DEC 2026</time><h3>Prototype bench testing</h3><p>Both optical channels delivered distance readings on firmware v0.3.1. A follow-up scan found no response from the motion sensor. <a href="prototype.html#evidence">View bench evidence →</a></p><span class="status">In progress</span></li>
+  <li><time datetime="2026-12-27">27 DEC 2026</time><h3>High-level design</h3><p>Architecture, subsystem interfaces and the verification plan are documented. <a href="#documents">Find the report →</a></p><span class="status">Prepared</span></li>
  </ol>
 </div></section>
 <section class="wrap section references" aria-labelledby="references-title">
@@ -82,6 +82,6 @@
  </div>
 </section>
 </main>
-<footer><div class="wrap footer-inner"><p><strong>Smart Cane Attachment</strong><br>TED University · CMPE 491 · Group 18</p><p>Updated 23 December 2026<br><a href="https://github.com/Mertsaglm/tedu-smart-cane">Project repository ↗</a></p><a href="#home">Back to top ↑</a></div></footer>
+<footer><div class="wrap footer-inner"><p><strong>Smart Cane Attachment</strong><br>TED University · CMPE 491 · Group 18</p><p>Updated 27 December 2026<br><a href="https://github.com/Mertsaglm/tedu-smart-cane">Project repository ↗</a></p><a href="#home">Back to top ↑</a></div></footer>
 <script src="app.js"></script>
 </body></html>
